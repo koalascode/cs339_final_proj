@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quickstart-pytorch"
+version = "1.1.6"
+description = "Federated Learning with PyTorch and Flower (Quickstart Example)"
+license = {file = "LICENSE"}
+dependencies = [
+    "flwr[simulation]>=1.28.0",
+    "flwr-datasets[vision]>=0.6.0",
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.flwr.app]
+publisher = "flwrlabs"
+fab-format-version = 1
+flwr-version-target = "1.31.0"
+
+[tool.flwr.app.components]
+serverapp = "pytorchexample.server_app:app"
+clientapp = "pytorchexample.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 30
+fraction-evaluate = 1.0
+local-epochs = 2
+learning-rate = 0.001
+batch-size = 8
+save-model = false
+# Absolute path to the folder holding manifest.csv and the M15/, M16/... folders.
+# Must be absolute: Flower runs an installed copy of the app from ~/.flwr/apps.
+data-dir = "/Users/aaronanidjar/CSCI339/final_proj/Data"
